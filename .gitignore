@@ -1,0 +1,44 @@
+﻿# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# IDE and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Local backup files
+*_backup.py
+*_before_*_backup.py
+README_before_*.md
+
+# Authentication database
+*.db
+*.sqlite
+*.sqlite3
+data/atlas_auth.db
+
+!.env.example
+client_secret*.json
+credentials.json
+token.json
+.secrets/

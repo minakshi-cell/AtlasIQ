@@ -1,0 +1,13 @@
+﻿warehouse_id,warehouse_name,city,state,latitude,longitude,asset_value_inr
+WH001,Kanpur Central,Kanpur,Uttar Pradesh,26.4499,80.3319,5000000
+WH002,Lucknow Hub,Lucknow,Uttar Pradesh,26.8467,80.9462,6500000
+WH003,Patna Hub,Patna,Bihar,25.5941,85.1376,4500000
+WH004,Varanasi Hub,Varanasi,Uttar Pradesh,25.3176,82.9739,4000000
+WH005,Prayagraj Hub,Prayagraj,Uttar Pradesh,25.4358,81.8463,3500000
+WH006,Delhi Hub,Delhi,Delhi,28.6139,77.2090,8000000
+WH007,Mumbai Hub,Mumbai,Maharashtra,19.0760,72.8777,9000000
+WH008,Kolkata Hub,Kolkata,West Bengal,22.5726,88.3639,7000000
+WH009,Guwahati Hub,Guwahati,Assam,26.1445,91.7362,3000000
+WH010,Chennai Hub,Chennai,Tamil Nadu,13.0827,80.2707,7500000
+WH011,Ballia Hub,Ballia,Uttar Pradesh,25.7585,84.1489,3000000
+WH012,Pratapgarh Hub,Pratapgarh,Uttar Pradesh,25.8973,81.9453,3000000

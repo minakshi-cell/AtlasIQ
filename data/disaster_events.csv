@@ -1,0 +1,7 @@
+﻿event_id,event_type,city,state,latitude,longitude,severity,event_date
+EV001,Flood,Kanpur,Uttar Pradesh,26.4600,80.3400,High,2026-07-15
+EV002,Flood,Patna,Bihar,25.6000,85.1500,High,2026-07-20
+EV003,Flood,Varanasi,Uttar Pradesh,25.3200,82.9800,Medium,2026-08-02
+EV004,Flood,Guwahati,Assam,26.1500,91.7400,High,2026-08-10
+EV005,Heavy Rainfall,Mumbai,Maharashtra,19.0800,72.8800,Medium,2026-08-18
+EV006,Flood,Kolkata,West Bengal,22.5800,88.3700,High,2026-08-25
