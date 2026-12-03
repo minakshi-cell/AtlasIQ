@@ -399,3 +399,9 @@ AtlasIQ is a portfolio demonstration project combining data analytics, geospatia
 **Purpose:** Data Analytics and Python Portfolio Project
 
 **GitHub:** https://github.com/minakshi-cell/AtlasIQ
+
+## Copyright Notice
+
+Copyright © 2026 Minakshi Chaurasia. All Rights Reserved.
+
+AtlasIQ's original source code, documentation, and project materials are the intellectual work of the author. No permission is granted to reproduce, redistribute, or commercially use this work without prior written permission from the copyright owner.
