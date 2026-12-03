@@ -1,28 +1,49 @@
 # AtlasIQ – Flood & Supply Chain Risk Intelligence
 
-AtlasIQ is a data-driven risk intelligence platform designed to analyze potential flood-related risks and supply chain exposure for warehouse locations across India.
+**AtlasIQ** is a data-driven risk intelligence platform that analyzes potential flood-related risks and supply chain exposure for warehouse locations across India.
 
-The project combines data cleaning, geospatial analysis, rule-based risk scoring, flood exposure estimation, an interactive dashboard, and a REST API.
+It combines data preprocessing, geospatial analysis, rule-based risk scoring, flood exposure estimation, interactive data visualization, user authentication, and REST API development.
+
+> **Project Note:** AtlasIQ is a portfolio demonstration project. Its datasets and risk scores are illustrative and must not be interpreted as verified real-world flood forecasts or emergency warnings.
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Running the Project](#running-the-project)
+- [API Endpoints](#api-endpoints)
+- [Authentication and Security](#authentication-and-security)
+- [Risk Calculation Method](#risk-calculation-method)
+- [Flood Exposure Analysis](#flood-exposure-analysis)
+- [Dataset Information](#dataset-information)
+- [Testing](#testing)
+- [Limitations](#limitations)
+- [Future Enhancements](#future-enhancements)
+- [Author](#author)
 
 ## Project Overview
 
-AtlasIQ analyzes warehouse locations against nearby disaster events to calculate illustrative warehouse risk and flood exposure scores using event severity and geographical proximity.
+AtlasIQ evaluates warehouse locations against nearby disaster events to estimate potential warehouse risk and flood exposure.
+
+The platform calculates geographical distances, considers event severity and proximity, and presents the resulting insights through an interactive Streamlit dashboard and FastAPI backend.
 
 ## Key Features
 
-- **Data Cleaning:** Validates and preprocesses warehouse and disaster event datasets.
+- **Data Cleaning:** Validates and preprocesses warehouse and disaster-event datasets.
 - **Geospatial Analysis:** Calculates geographical distances using the Haversine formula.
-- **Risk Scoring:** Calculates warehouse risk scores using event severity and proximity.
-- **Flood Exposure Analysis:** Estimates warehouse exposure to nearby flood events.
-- **Interactive Dashboard:** Displays warehouse risk maps, KPIs, risk distribution, city-wise comparisons, and flood exposure analysis.
-- **REST API:** Provides FastAPI endpoints for warehouse risk and flood exposure information.
-- **API Filtering:** Supports city-wise and risk-level filtering.
-- **Summary Analytics:** Provides warehouse risk and flood exposure summary statistics.
-- **User Authentication:** Supports account registration, login, and logout.
+- **Risk Scoring:** Estimates warehouse risk using event severity and geographical proximity.
+- **Flood Exposure Analysis:** Estimates warehouse exposure to nearby flood-related events.
+- **Interactive Dashboard:** Displays warehouse locations, KPIs, risk distribution, city-wise comparisons, and flood exposure insights.
+- **REST API:** Provides endpoints for warehouse risk and flood exposure information.
+- **Summary Analytics:** Provides risk and flood exposure summary statistics.
+- **User Authentication:** Supports registration, login, and logout.
 - **Email Verification:** Sends account verification links through Gmail OAuth.
-- **Password Recovery:** Provides secure, time-limited password-reset links.
+- **Password Recovery:** Provides time-limited password-reset links.
 - **Password Security:** Uses Argon2 password hashing and account lockout.
-- **Automated Testing:** Uses Pytest to validate project functionality.
+- **Automated Testing:** Uses Pytest to validate application functionality.
 
 ## Technology Stack
 
@@ -36,7 +57,7 @@ AtlasIQ analyzes warehouse locations against nearby disaster events to calculate
 | FastAPI | REST API development |
 | Pydantic | API data validation |
 | Uvicorn | API server |
-| SQLAlchemy | Authentication database operations |
+| SQLAlchemy | Database operations |
 | SQLite | Local authentication database |
 | Argon2 | Password hashing |
 | Google Gmail API | Email delivery |
@@ -49,88 +70,56 @@ AtlasIQ analyzes warehouse locations against nearby disaster events to calculate
 
 ```text
 AtlasIQ/
-│
 ├── api/
 │   ├── __init__.py
 │   └── main.py
-│
 ├── dashboard/
 │   ├── app.py
 │   ├── auth_ui.py
 │   └── assets/
-│       └── india_outline.svg
-│
 ├── data/
 │   ├── warehouses.csv
 │   ├── disaster_events.csv
 │   └── warehouse_risk_results.csv
-│
 ├── documentation/
 ├── notebooks/
 ├── screenshots/
-│
 ├── src/
-│   ├── __init__.py
 │   ├── auth/
-│   │   ├── __init__.py
-│   │   ├── controller.py
-│   │   ├── dashboard_gate.py
-│   │   ├── database.py
-│   │   ├── email_service.py
-│   │   ├── email_verification.py
-│   │   ├── google_oauth_email.py
-│   │   ├── google_oauth_setup.py
-│   │   ├── init_db.py
-│   │   ├── models.py
-│   │   ├── password_reset.py
-│   │   ├── security.py
-│   │   └── service.py
 │   ├── data_pipeline/
-│   │   └── data_processor.py
 │   ├── geospatial/
-│   │   ├── __init__.py
-│   │   └── geo_analyzer.py
 │   ├── prediction/
-│   │   ├── __init__.py
-│   │   └── flood_predictor.py
 │   └── risk_engine/
-│       ├── __init__.py
-│       └── risk_calculator.py
-│
 ├── tests/
-│   ├── test_api.py
-│   ├── test_auth_security.py
-│   ├── test_auth_service.py
-│   ├── test_data_processor.py
-│   ├── test_email_service.py
-│   ├── test_email_verification.py
-│   ├── test_flood_predictor.py
-│   ├── test_password_reset.py
-│   └── test_risk_calculator.py
-│
 ├── .env.example
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## Installation & Setup
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Windows PowerShell (commands below use PowerShell syntax)
 
 ### 1. Clone the Repository
 
-```bash
-git clone https://github.com/your-username/AtlasIQ.git
+```powershell
+git clone https://github.com/minakshi-cell/AtlasIQ.git
 ```
 
 ### 2. Navigate to the Project Folder
 
-```bash
+```powershell
 cd AtlasIQ
 ```
 
 ### 3. Create a Virtual Environment
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
@@ -142,13 +131,13 @@ python -m venv .venv
 
 ### 5. Install Dependencies
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
 ```
 
 ### 6. Configure Environment Variables
 
-Create your local `.env` file from `.env.example`:
+Create a local `.env` file:
 
 ```powershell
 Copy-Item .env.example .env
@@ -160,98 +149,105 @@ Set the application URL in `.env`:
 APP_BASE_URL=http://localhost:8501
 ```
 
-### 7. Configure Gmail OAuth (New Computer)
+Configure any additional environment variables required by the application.
 
-For a new computer, use the existing Google Cloud OAuth Desktop application credentials.
+### 7. Configure Gmail OAuth (Optional Email Features)
 
-1. Place the OAuth client credentials file at `.secrets/client_secret.json`.
-2. Run the authorization command:
+To use email verification and password-reset functionality on a new computer:
+
+1. Set up your own Google Cloud OAuth Desktop application credentials.
+2. Place the downloaded client credentials file at `.secrets/client_secret.json`.
+3. Run the authorization setup:
 
 ```powershell
 python -m src.auth.google_oauth_setup
 ```
 
-3. Complete Google authorization in the browser. The process creates `.secrets/token.json`.
+4. Complete Google authorization in the browser. The process generates `.secrets/token.json`.
 
-The Gmail integration uses the gmail.send permission to send verification and password-reset emails.
+The Gmail integration uses the `gmail.send` permission to send verification and password-reset emails.
 
-**Important:** Never upload .secrets/client_secret.json or .secrets/token.json to GitHub.
+**Security:** Never upload `.secrets/client_secret.json`, `.secrets/token.json`, or your local `.env` file to GitHub.
 
-Gmail authorization is already completed on the current development computer.
+### 8. Initialize the Authentication Database
 
-### 8. Initialize Authentication Database
-
-For a fresh installation on a new computer, initialize the local authentication database:
+For a fresh installation:
 
 ```powershell
 python -m src.auth.init_db
 ```
 
-This creates the local SQLite authentication database and its required tables. The database is generated locally and is not included in the GitHub repository.
+This creates the local SQLite authentication database and its required tables.
 
-## How to Run the Project
+The database is generated locally and is not included in the repository.
 
-### 1. Run the Risk Calculation Engine
+## Running the Project
 
-```bash
+### 1. Generate Warehouse Risk Results
+
+```powershell
 python -m src.risk_engine.risk_calculator
 ```
 
-This generates warehouse risk scores and saves the results to:
+The calculated results are saved to:
 
-`data/warehouse_risk_results.csv`
+```text
+data/warehouse_risk_results.csv
+```
 
 ### 2. Launch the Streamlit Dashboard
 
-```bash
+```powershell
 python -m streamlit run dashboard/app.py
 ```
 
-Open the dashboard at:
+Open the dashboard:
 
-`http://localhost:8501`
+http://localhost:8501
 
-### 3. Run Automated Tests
+### 3. Run the FastAPI Backend
 
-```bash
-python -m pytest -v
-```
-
-### 4. Run FastAPI Backend
-
-```bash
+```powershell
 python -m uvicorn api.main:app --reload
 ```
 
-The API will be available at:
+API base URL:
 
-`http://127.0.0.1:8000`
+http://127.0.0.1:8000
 
-API Documentation (Swagger UI):
+Interactive API documentation:
 
-`http://127.0.0.1:8000/docs`
+http://127.0.0.1:8000/docs
 
-### Available API Endpoints
+### 4. Run Automated Tests
+
+```powershell
+python -m pytest -v
+```
+
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | API welcome message |
-| GET | `/health` | Check API health |
-| GET | `/warehouses/risks` | Get warehouse risk details with optional city and risk-level filters |
-| GET | `/warehouses/risks/summary` | Get warehouse risk summary statistics |
-| GET | `/warehouses/flood-exposure` | Get flood exposure details for all warehouses |
-| GET | `/warehouses/flood-exposure/summary` | Get flood exposure summary statistics |
-| GET | `/warehouses/{warehouse_name}` | Get risk details for a specific warehouse |
-| GET | `/warehouses/{warehouse_name}/flood-exposure` | Get flood exposure details for a specific warehouse |
+| GET | `/health` | API health check |
+| GET | `/warehouses/risks` | Retrieve warehouse risk details with optional filters |
+| GET | `/warehouses/risks/summary` | Warehouse risk summary statistics |
+| GET | `/warehouses/flood-exposure` | Flood exposure details for all warehouses |
+| GET | `/warehouses/flood-exposure/summary` | Flood exposure summary statistics |
+| GET | `/warehouses/{warehouse_name}` | Risk details for a specific warehouse |
+| GET | `/warehouses/{warehouse_name}/flood-exposure` | Flood exposure details for a specific warehouse |
+
+The warehouse risk endpoint supports optional city-wise and risk-level filtering.
 
 ## Authentication and Security
 
-AtlasIQ includes a dashboard authentication system with the following features:
+AtlasIQ includes a dashboard authentication system with:
 
 - User registration, login, and logout.
 - Email verification before account access.
 - Argon2 password hashing.
-- Password length policy: 12 to 128 characters.
+- Password length policy of 12–128 characters.
 - Account lockout after 5 unsuccessful login attempts for 15 minutes.
 - One-time email verification links that expire after 15 minutes.
 - One-time password-reset links that expire after 15 minutes.
@@ -259,13 +255,13 @@ AtlasIQ includes a dashboard authentication system with the following features:
 
 ### Security Notes
 
-- The authentication database is stored locally using SQLite.
-- Gmail emails are sent through Google OAuth using the gmail.send scope.
+- Authentication data is stored locally using SQLite.
+- Gmail emails are sent through Google OAuth using the `gmail.send` scope.
 - OAuth credentials, tokens, and local environment files must never be uploaded to GitHub.
-- The FastAPI endpoints currently provide read-only data access and are not protected by dashboard login.
+- FastAPI endpoints currently provide read-only data access and are not protected by dashboard login.
 - Production deployment would require HTTPS, secure server-side sessions, CSRF protection, rate limiting, email throttling, and production-grade secrets management.
 
-AtlasIQ is a portfolio demonstration project and is not a production-certified security platform.
+AtlasIQ is a portfolio demonstration project, not a production-certified security platform.
 
 ## Risk Calculation Method
 
@@ -281,11 +277,14 @@ AtlasIQ uses an illustrative rule-based risk scoring approach.
 
 ### Risk Score Formula
 
+```text
 Risk Score = Severity Score × Proximity Factor
 
 Proximity Factor = max(0, 1 - Distance / 200)
+```
 
 Where:
+
 - Distance is the geographical distance to the nearest disaster event in kilometers.
 - 200 km is an illustrative proximity threshold.
 
@@ -299,9 +298,10 @@ Where:
 
 ## Flood Exposure Analysis
 
-AtlasIQ includes a flood exposure estimation component that evaluates warehouse proximity to flood-related disaster events.
+The flood exposure component evaluates warehouse proximity to flood-related disaster events.
 
-The flood predictor provides:
+It provides:
+
 - Flood exposure scores for warehouse locations.
 - Nearest flood event information.
 - Event severity and date details.
@@ -309,31 +309,32 @@ The flood predictor provides:
 - High, Medium, and Low exposure classifications.
 - Individual warehouse flood exposure details through the API.
 
-The exposure score is an illustrative estimate based on the project's rule-based scoring approach. It is not a validated flood forecasting model.
+The exposure score is an illustrative estimate, not a validated flood forecasting model.
 
 ## Dataset Information
 
 AtlasIQ currently uses illustrative demonstration datasets:
 
-- `warehouses.csv`: Contains 12 warehouse records with names, locations, coordinates, and sample asset values.
-- `disaster_events.csv`: Contains 6 sample disaster event records with locations, severity levels, and dates.
-- `warehouse_risk_results.csv`: Contains calculated risk scores and classifications for 12 warehouses.
+| Dataset | Description |
+|---|---|
+| `warehouses.csv` | 12 warehouse records with names, locations, coordinates, and sample asset values |
+| `disaster_events.csv` | 6 sample disaster-event records with locations, severity levels, and dates |
+| `warehouse_risk_results.csv` | Calculated risk scores and classifications for 12 warehouses |
 
-**Note:** The warehouse records, asset values, and disaster events are fictional demonstration data. They do not represent verified real-world disaster records or actual warehouse information.
+**Important:** Warehouse records, asset values, and disaster events are fictional demonstration data. They do not represent verified real-world disaster records or actual warehouse information.
 
 ## Testing
 
 AtlasIQ uses Pytest for automated testing.
 
-The project includes automated tests covering:
+Test coverage includes:
 
 - API home and health endpoints.
 - Warehouse risk retrieval and individual warehouse details.
-- Warehouse risk filtering by city and risk level.
+- City-wise and risk-level filtering.
 - API input validation and error handling.
-- Warehouse risk summary statistics.
-- Flood exposure API endpoints and summary statistics.
-- Individual warehouse flood exposure.
+- Risk and flood exposure summary statistics.
+- Flood exposure API endpoints.
 - Data cleaning and duplicate record handling.
 - Disaster event date conversion.
 - Geographical distance calculation and distance symmetry.
@@ -344,9 +345,9 @@ The project includes automated tests covering:
 - Email verification workflows.
 - Password reset and token expiry.
 
-### Run All Tests
+Run the complete test suite:
 
-```bash
+```powershell
 python -m pytest -v
 ```
 
@@ -355,7 +356,7 @@ python -m pytest -v
 ## Limitations
 
 - The current risk scoring approach is rule-based and illustrative.
-- The 200 km proximity threshold is a demo assumption, not a validated flood impact boundary.
+- The 200 km proximity threshold is a demonstration assumption, not a validated flood-impact boundary.
 - The datasets contain fictional demonstration records.
 - Risk and exposure scores should not be interpreted as actual flood forecasts or emergency warnings.
 - Real-world deployment would require verified historical disaster data, hydrological information, and model validation.
@@ -366,14 +367,14 @@ python -m pytest -v
 - Improve risk scoring using verified historical disaster datasets.
 - Explore machine learning models for flood risk prediction.
 - Add advanced geographical analysis and location-based insights.
-- Implement automated risk alerts for high-risk warehouses.
-- Improve API functionality with additional search capabilities.
+- Implement automated alerts for high-risk warehouses.
+- Extend API functionality with additional search capabilities.
 
 ## Project Status
 
 AtlasIQ is a portfolio demonstration project combining data analytics, geospatial risk estimation, dashboard development, authentication, email integration, and API development.
 
-### Completed Components
+**Completed components:**
 
 - Data cleaning and preprocessing.
 - Geospatial distance analysis using the Haversine formula.
@@ -384,18 +385,10 @@ AtlasIQ is a portfolio demonstration project combining data analytics, geospatia
 - Argon2 password hashing and account lockout.
 - Gmail OAuth integration and email verification.
 - Forgot-password and password-reset functionality.
-- FastAPI REST API backend with 8 endpoints.
+- FastAPI REST API with 8 endpoints.
 - Risk and flood exposure summary analytics.
-- Automated testing: 70 tests passed successfully.
-- Python compilation check.
-
-### Remaining Delivery Work
-
-- Backup and duplicate-file cleanup.
-- Capture complete project screenshots.
-- Prepare and upload the GitHub repository.
-- Prepare project presentation and interview explanations.
----
+- Automated testing: 70 tests passed.
+- Python compilation verification.
 
 ## Author
 
@@ -404,3 +397,5 @@ AtlasIQ is a portfolio demonstration project combining data analytics, geospatia
 **Project:** AtlasIQ – Flood & Supply Chain Risk Intelligence
 
 **Purpose:** Data Analytics and Python Portfolio Project
+
+**GitHub:** https://github.com/minakshi-cell/AtlasIQ
